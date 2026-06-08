@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { Card } from "@/components/ui/Card";
@@ -9,6 +9,16 @@ import { BookOpen, Award, CheckCircle2, AlertCircle } from "lucide-react";
 export default function AcademicsPage() {
   const breadcrumbs = [{ label: "Academics" }];
   const [activeTab, setActiveTab] = useState<"curriculum" | "ssc" | "hsc" | "promotion">("curriculum");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const tab = params.get("tab");
+      if (tab === "curriculum" || tab === "ssc" || tab === "hsc" || tab === "promotion") {
+        setActiveTab(tab);
+      }
+    }
+  }, []);
 
   const sscToppers = [
     { rank: "1st", name: "Mast. Aryan Parab", score: "96.40%", stream: "English Medium" },
@@ -116,7 +126,7 @@ export default function AcademicsPage() {
                       <tr key={idx} className="hover:bg-lavender/25 transition-colors">
                         <td className="py-4 px-6 font-bold text-gold">{top.rank}</td>
                         <td className="py-4 px-6 font-semibold">{top.name}</td>
-                        <td className="py-4 px-6 font-display font-bold text-sm">{top.score}</td>
+                        <td className="py-4 px-6 font-sans font-semibold text-sm text-gold">{top.score}</td>
                         <td className="py-4 px-6 text-mid">{top.stream}</td>
                       </tr>
                     ))}
@@ -150,7 +160,7 @@ export default function AcademicsPage() {
                       <tr key={idx} className="hover:bg-lavender/25 transition-colors">
                         <td className="py-4 px-6 font-bold text-gold">{top.rank}</td>
                         <td className="py-4 px-6 font-semibold">{top.name}</td>
-                        <td className="py-4 px-6 font-display font-bold text-sm">{top.score}</td>
+                        <td className="py-4 px-6 font-sans font-semibold text-sm text-gold">{top.score}</td>
                         <td className="py-4 px-6 text-mid">{top.stream}</td>
                       </tr>
                     ))}

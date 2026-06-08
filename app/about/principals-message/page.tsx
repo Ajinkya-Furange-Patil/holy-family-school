@@ -102,7 +102,7 @@ export default function PrincipalsMessagePage() {
                   <span className="text-[10px] uppercase font-sans tracking-wider text-gold font-bold block">
                     {res.exam}
                   </span>
-                  <span className="font-display font-bold text-2xl text-dark block my-0.5">
+                  <span className="font-sans font-bold text-xl text-gold block my-0.5">
                     {res.rate}
                   </span>
                   <span className="text-xs text-mid">{res.details}</span>

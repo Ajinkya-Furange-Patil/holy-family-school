@@ -90,10 +90,10 @@ export default function ContactPage() {
                 <div className="flex gap-4 items-start">
                   <Clock size={20} className="text-gold shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-display font-semibold text-dark text-base mb-1">
+                    <h4 className="font-display font-semibold text-dark text-lg md:text-xl mb-1">
                       Principal's Office Hours
                     </h4>
-                    <p className="text-xs text-mid leading-relaxed font-light">
+                    <p className="text-sm md:text-base text-mid leading-relaxed font-light">
                       Available to meet parents and guardians on all working days:
                       <br />
                       <strong>02:30 PM to 03:30 PM</strong>
@@ -107,9 +107,9 @@ export default function ContactPage() {
                 <Card variant="standard" className="bg-pearl border-t-2 border-gold p-6 flex flex-col justify-between">
                   <div className="mb-4">
                     <Mail size={18} className="text-gold mb-2" />
-                    <h5 className="font-display font-bold text-dark text-sm">Admissions Desk</h5>
+                    <h5 className="font-display font-bold text-dark text-base md:text-lg">Admissions Desk</h5>
                   </div>
-                  <a href="mailto:support@holyfamilyandheri.org" className="text-xs text-gold hover:text-gold-light break-all font-semibold">
+                  <a href="mailto:support@holyfamilyandheri.org" className="text-sm md:text-base text-gold hover:text-gold-light break-all font-semibold">
                     support@holyfamilyandheri.org
                   </a>
                 </Card>
@@ -117,9 +117,9 @@ export default function ContactPage() {
                 <Card variant="standard" className="bg-pearl border-t-2 border-gold p-6 flex flex-col justify-between">
                   <div className="mb-4">
                     <Mail size={18} className="text-gold mb-2" />
-                    <h5 className="font-display font-bold text-dark text-sm">Secondary Office</h5>
+                    <h5 className="font-display font-bold text-dark text-base md:text-lg">Secondary Office</h5>
                   </div>
-                  <a href="mailto:loyola2000@rediffmail.com" className="text-xs text-gold hover:text-gold-light break-all font-semibold">
+                  <a href="mailto:loyola2000@rediffmail.com" className="text-sm md:text-base text-gold hover:text-gold-light break-all font-semibold">
                     loyola2000@rediffmail.com
                   </a>
                 </Card>
@@ -130,10 +130,10 @@ export default function ContactPage() {
                 <div className="flex gap-4 items-start">
                   <MessageSquare size={20} className="text-gold shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-display font-semibold text-dark text-base mb-1">
+                    <h4 className="font-display font-semibold text-dark text-lg md:text-xl mb-1">
                       Class Teacher Communication
                     </h4>
-                    <p className="text-xs text-mid leading-relaxed font-light">
+                    <p className="text-sm md:text-base text-mid leading-relaxed font-light">
                       Parents/Students please contact your designated class teacher by <strong>WhatsApp message ONLY</strong>, mentioning your full name and WhatsApp contact number.
                     </p>
                   </div>
@@ -171,7 +171,7 @@ export default function ContactPage() {
                     type="text"
                     {...register("name")}
                     className={`w-full bg-pearl border rounded-sm py-2.5 px-4 text-xs font-sans text-dark focus:border-gold focus:outline-none transition-colors ${errors.name ? "border-red-500" : "border-gold/30"}`}
-                    placeholder="e.g. Ajinkya Patil"
+                    placeholder="Full Name"
                   />
                   {errors.name && <p className="text-red-500 text-[10px] font-sans mt-1">{errors.name.message}</p>}
                 </div>
@@ -183,7 +183,7 @@ export default function ContactPage() {
                     type="email"
                     {...register("email")}
                     className={`w-full bg-pearl border rounded-sm py-2.5 px-4 text-xs font-sans text-dark focus:border-gold focus:outline-none transition-colors ${errors.email ? "border-red-500" : "border-gold/30"}`}
-                    placeholder="e.g. name@domain.com"
+                    placeholder="Email Address"
                   />
                   {errors.email && <p className="text-red-500 text-[10px] font-sans mt-1">{errors.email.message}</p>}
                 </div>

@@ -90,7 +90,7 @@ export default function AlumniPage() {
                       type="text"
                       {...register("fullName")}
                       className={`w-full bg-pearl border rounded-sm py-2.5 px-4 text-xs font-sans text-dark focus:border-gold focus:outline-none transition-colors ${errors.fullName ? "border-red-500" : "border-gold/30"}`}
-                      placeholder="e.g. Ajinkya Patil"
+                      placeholder="Full Name"
                     />
                     {errors.fullName && <p className="text-red-500 text-[10px] font-sans mt-1">{errors.fullName.message}</p>}
                   </div>
@@ -102,7 +102,7 @@ export default function AlumniPage() {
                       type="text"
                       {...register("passingYear")}
                       className={`w-full bg-pearl border rounded-sm py-2.5 px-4 text-xs font-sans text-dark focus:border-gold focus:outline-none transition-colors ${errors.passingYear ? "border-red-500" : "border-gold/30"}`}
-                      placeholder="e.g. 2012"
+                      placeholder="Year of Passing"
                     />
                     {errors.passingYear && <p className="text-red-500 text-[10px] font-sans mt-1">{errors.passingYear.message}</p>}
                   </div>
@@ -133,7 +133,7 @@ export default function AlumniPage() {
                       type="text"
                       {...register("profession")}
                       className={`w-full bg-pearl border rounded-sm py-2.5 px-4 text-xs font-sans text-dark focus:border-gold focus:outline-none transition-colors ${errors.profession ? "border-red-500" : "border-gold/30"}`}
-                      placeholder="e.g. Software Engineer"
+                      placeholder="Current Profession"
                     />
                     {errors.profession && <p className="text-red-500 text-[10px] font-sans mt-1">{errors.profession.message}</p>}
                   </div>
@@ -147,7 +147,7 @@ export default function AlumniPage() {
                       type="text"
                       {...register("city")}
                       className={`w-full bg-pearl border rounded-sm py-2.5 px-4 text-xs font-sans text-dark focus:border-gold focus:outline-none transition-colors ${errors.city ? "border-red-500" : "border-gold/30"}`}
-                      placeholder="e.g. Mumbai"
+                      placeholder="Current City"
                     />
                     {errors.city && <p className="text-red-500 text-[10px] font-sans mt-1">{errors.city.message}</p>}
                   </div>
@@ -159,7 +159,7 @@ export default function AlumniPage() {
                       type="text"
                       {...register("mobile")}
                       className={`w-full bg-pearl border rounded-sm py-2.5 px-4 text-xs font-sans text-dark focus:border-gold focus:outline-none transition-colors ${errors.mobile ? "border-red-500" : "border-gold/30"}`}
-                      placeholder="e.g. 9876543210"
+                      placeholder="Mobile Number"
                     />
                     {errors.mobile && <p className="text-red-500 text-[10px] font-sans mt-1">{errors.mobile.message}</p>}
                   </div>
@@ -172,7 +172,7 @@ export default function AlumniPage() {
                     type="email"
                     {...register("email")}
                     className={`w-full bg-pearl border rounded-sm py-2.5 px-4 text-xs font-sans text-dark focus:border-gold focus:outline-none transition-colors ${errors.email ? "border-red-500" : "border-gold/30"}`}
-                    placeholder="e.g. name@domain.com"
+                    placeholder="Email Address"
                   />
                   {errors.email && <p className="text-red-500 text-[10px] font-sans mt-1">{errors.email.message}</p>}
                 </div>
@@ -187,15 +187,15 @@ export default function AlumniPage() {
           {/* Right: Info Cards */}
           <div className="lg:col-span-5 space-y-6">
             <Card variant="feature" className="bg-pearl/80 border-l-4 border-gold p-6">
-              <h3 className="font-display font-semibold text-dark text-base mb-2">Mentorship Programs</h3>
-              <p className="text-xs text-mid leading-relaxed font-light">
+              <h3 className="font-display font-semibold text-dark text-lg md:text-xl mb-2">Mentorship Programs</h3>
+              <p className="text-sm md:text-base text-mid leading-relaxed font-light">
                 Give back by guiding current SSC and HSC science/commerce aspirants. Participate in career guidance counseling weekends hosted in the amphitheatre.
               </p>
             </Card>
 
             <Card variant="feature" className="bg-pearl/80 border-l-4 border-gold p-6">
-              <h3 className="font-display font-semibold text-dark text-base mb-2">Historical Report Archives</h3>
-              <p className="text-xs text-mid leading-relaxed font-light">
+              <h3 className="font-display font-semibold text-dark text-lg md:text-xl mb-2">Historical Report Archives</h3>
+              <p className="text-sm md:text-base text-mid leading-relaxed font-light">
                 View cataloged class yearbook photographs, sports champion lists, and student council records from 1944 onwards.
               </p>
             </Card>

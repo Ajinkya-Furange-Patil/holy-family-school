@@ -64,10 +64,14 @@ export const StatCounter: React.FC<StatCounterProps> = ({
     requestAnimationFrame(animate);
   }, [hasAnimated, target, duration]);
 
+  const isWordSuffix = /[a-zA-Z]/.test(suffix);
+
   return (
-    <div ref={ref} className="font-display font-bold text-5xl md:text-6xl text-dark mb-2">
+    <div ref={ref} className="font-display font-bold text-5xl md:text-6xl text-dark mb-2 lining-nums">
       {count}
-      <span className="text-gold">{suffix}</span>
+      <span className={isWordSuffix ? "text-xl md:text-2xl text-gold font-sans font-semibold tracking-normal ml-1" : "text-gold"}>
+        {suffix}
+      </span>
     </div>
   );
 };

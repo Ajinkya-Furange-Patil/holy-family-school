@@ -11,17 +11,17 @@ export default function FacilitiesPage() {
   const breadcrumbs = [{ label: "Facilities" }];
   const [selectedFacility, setSelectedFacility] = useState<typeof facilities[0] | null>(null);
 
-  // SVG patterns for different facilities
-  const svgPatterns: Record<string, string> = {
-    amphitheatre: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231A1A2E'/%3E%3Ccircle cx='50' cy='100' r='80' fill='none' stroke='%238B6F47' stroke-opacity='0.15' stroke-width='2'/%3E%3Ccircle cx='50' cy='100' r='60' fill='none' stroke='%238B6F47' stroke-opacity='0.15' stroke-width='2'/%3E%3Ccircle cx='50' cy='100' r='40' fill='none' stroke='%238B6F47' stroke-opacity='0.15' stroke-width='2'/%3E%3C/svg%3E")`,
-    "computer-lab": `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231A1A2E'/%3E%3Cpath d='M10,10 L90,10 L90,70 L10,70 Z M30,80 L70,80 M50,70 L50,80' fill='none' stroke='%238B6F47' stroke-opacity='0.15' stroke-width='2'/%3E%3C/svg%3E")`,
-    "smart-classroom": `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231A1A2E'/%3E%3Cpath d='M20,20 L80,20 L80,60 L20,60 Z M10,80 L90,80' fill='none' stroke='%238B6F47' stroke-opacity='0.15' stroke-width='2'/%3E%3Ccircle cx='50' cy='40' r='8' fill='none' stroke='%238B6F47' stroke-opacity='0.15' stroke-width='2'/%3E%3C/svg%3E")`,
-    "science-lab": `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231A1A2E'/%3E%3Cpath d='M40,20 L60,20 M50,20 L50,50 L30,80 L70,80 Z' fill='none' stroke='%238B6F47' stroke-opacity='0.15' stroke-width='2'/%3E%3C/svg%3E")`,
-    "swimming-pool": `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231A1A2E'/%3E%3Cpath d='M0,30 Q25,20 50,30 T100,30 M0,60 Q25,50 50,60 T100,60' fill='none' stroke='%238B6F47' stroke-opacity='0.15' stroke-width='2'/%3E%3C/svg%3E")`,
-    "dance-room": `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231A1A2E'/%3E%3Ccircle cx='50' cy='35' r='12' fill='none' stroke='%238B6F47' stroke-opacity='0.15' stroke-width='2'/%3E%3Cpath d='M50,47 L50,70 L40,85 M50,70 L60,85 M30,55 L50,50 L70,55' fill='none' stroke='%238B6F47' stroke-opacity='0.15' stroke-width='2'/%3E%3C/svg%3E")`,
-    library: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231A1A2E'/%3E%3Cpath d='M20,20 L20,80 M40,20 L40,80 M60,20 L60,80 M80,20 L80,80 M20,40 L80,40 M20,60 L80,60' fill='none' stroke='%238B6F47' stroke-opacity='0.15' stroke-width='2'/%3E%3C/svg%3E")`,
-    "smart-board": `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231A1A2E'/%3E%3Crect x='15' y='15' width='70' height='50' fill='none' stroke='%238B6F47' stroke-opacity='0.15' stroke-width='2'/%3E%3Cpath d='M30,80 L70,80 M50,65 L50,80' fill='none' stroke='%238B6F47' stroke-opacity='0.15' stroke-width='2'/%3E%3C/svg%3E")`,
-    playground: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231A1A2E'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%238B6F47' stroke-opacity='0.15' stroke-width='2'/%3E%3Cpath d='M10,50 L90,50 M50,10 L50,90' fill='none' stroke='%238B6F47' stroke-opacity='0.15' stroke-width='2'/%3E%3C/svg%3E")`,
+  // Real image references for different facilities
+  const facilityImages: Record<string, string> = {
+    amphitheatre: `url("https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=600&q=80")`,
+    "computer-lab": `url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=600&q=80")`,
+    "smart-classroom": `url("https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=600&q=80")`,
+    "science-lab": `url("https://images.unsplash.com/photo-1532187643603-ba119ca4109e?auto=format&fit=crop&w=600&q=80")`,
+    "swimming-pool": `url("https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=600&q=80")`,
+    "dance-room": `url("https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=600&q=80")`,
+    library: `url("https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=600&q=80")`,
+    "smart-board": `url("https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=600&q=80")`,
+    playground: `url("https://images.unsplash.com/photo-1576267423445-b2e0074d68a4?auto=format&fit=crop&w=600&q=80")`,
   };
 
   return (
@@ -46,7 +46,7 @@ export default function FacilitiesPage() {
       <Section bg="seafoam" className="border-t border-gold/10">
         <div className="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8 max-w-6xl mx-auto">
           {facilities.map((fac) => {
-            const bgPattern = svgPatterns[fac.id] || svgPatterns.playground;
+            const bgPattern = facilityImages[fac.id] || facilityImages.playground;
 
             return (
               <div 

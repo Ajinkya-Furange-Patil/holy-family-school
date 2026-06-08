@@ -87,7 +87,7 @@ export default function AdmissionsPage() {
             <span className="font-sans text-[11px] uppercase tracking-widest text-gold font-bold block mb-2">
               Academic Term 2026 - 2027
             </span>
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-pearl mb-6">
+            <h2 className="text-3xl md:text-4xl font-display font-bold !text-gold mb-6">
               Start Your Journey With Us
             </h2>
             <p className="text-xs md:text-sm text-lavender/90 leading-relaxed mb-8 font-light">
@@ -140,12 +140,12 @@ export default function AdmissionsPage() {
       <Section bg="seafoam" title="Admissions Process Lifecycle" subtitle="Step-by-Step Guide" className="border-t border-gold/10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-6xl mx-auto">
           {steps.map((st, idx) => (
-            <Card key={idx} variant="standard" className="bg-pearl text-center relative pt-12">
-              <div className="absolute top-[-20px] left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-gold text-pearl font-display font-bold text-sm flex items-center justify-center border-2 border-pearl shadow-md">
+            <Card key={idx} variant="standard" className="bg-pearl text-center relative pt-14 pb-8">
+              <div className="absolute top-[-24px] left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-gold text-pearl font-display font-bold text-base flex items-center justify-center border-2 border-pearl shadow-md">
                 {st.num}
               </div>
-              <h3 className="font-display font-bold text-dark text-base mb-2">{st.title}</h3>
-              <p className="text-[11px] text-mid leading-relaxed font-light">{st.desc}</p>
+              <h3 className="font-display font-bold text-dark text-lg md:text-xl mb-3">{st.title}</h3>
+              <p className="text-sm md:text-base text-mid leading-relaxed font-normal">{st.desc}</p>
             </Card>
           ))}
         </div>
@@ -167,7 +167,7 @@ export default function AdmissionsPage() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as any)}
-                  className={`font-sans font-bold text-[10px] tracking-wider uppercase px-4 py-2 rounded-sm border transition-smooth ${
+                  className={`font-sans font-bold text-xs md:text-sm tracking-wider uppercase px-4 py-2 rounded-sm border transition-smooth ${
                     activeTab === tab.id
                       ? "bg-gold text-pearl border-gold shadow-md"
                       : "bg-pearl text-mid border-lavender/50 hover:bg-lavender/40"
@@ -179,13 +179,13 @@ export default function AdmissionsPage() {
             </div>
 
             <Card variant="standard" className="bg-pearl/80 p-6 border-t-2 border-gold">
-              <h4 className="font-display font-semibold text-dark text-base mb-2">Age Requirements</h4>
-              <p className="text-xs text-mid leading-relaxed mb-6 bg-lavender/25 p-3 rounded border border-lavender/50">
+              <h4 className="font-display font-semibold text-dark text-lg md:text-xl mb-2">Age Requirements</h4>
+              <p className="text-sm md:text-base text-mid leading-relaxed mb-6 bg-lavender/25 p-3 rounded border border-lavender/50">
                 {eligibility[activeTab].age}
               </p>
 
-              <h4 className="font-display font-semibold text-dark text-base mb-3">Required Credentials</h4>
-              <ul className="space-y-2 text-xs text-mid font-light">
+              <h4 className="font-display font-semibold text-dark text-lg md:text-xl mb-3">Required Credentials</h4>
+              <ul className="space-y-2 text-sm md:text-base text-mid font-light">
                 {eligibility[activeTab].docs.map((doc, idx) => (
                   <li key={idx} className="flex items-center gap-2">
                     <div className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
@@ -198,7 +198,7 @@ export default function AdmissionsPage() {
 
           {/* Right: Calendar dates list */}
           <div className="lg:col-span-5 space-y-6">
-            <h3 className="font-display font-bold text-dark text-lg mb-4 flex items-center gap-2">
+            <h3 className="font-display font-bold text-dark text-xl md:text-2xl mb-4 flex items-center gap-2">
               <Calendar className="text-gold" size={20} />
               <span>Important Dates</span>
             </h3>
@@ -206,19 +206,19 @@ export default function AdmissionsPage() {
             <div className="space-y-4">
               {dates.map((dt, idx) => (
                 <Card key={idx} variant="ivory" className="p-4 flex gap-4 items-start bg-pearl/60">
-                  <div className="bg-lavender py-2 px-3.5 rounded text-center shrink-0 border border-gold/20">
-                    <span className="font-display font-bold text-gold text-sm block">
+                  <div className="bg-lavender py-2.5 px-4 rounded text-center shrink-0 border border-gold/20">
+                    <span className="font-display font-bold text-gold text-base md:text-lg block">
                       {dt.date.split(" ")[0]}
                     </span>
-                    <span className="text-[9px] uppercase tracking-wider text-dark font-bold font-sans block">
+                    <span className="text-[10px] md:text-xs uppercase tracking-wider text-dark font-bold font-sans block">
                       {dt.date.split(" ")[1]}
                     </span>
                   </div>
                   <div>
-                    <h4 className="font-display font-semibold text-dark text-sm leading-snug">
+                    <h4 className="font-display font-semibold text-dark text-base md:text-lg leading-snug">
                       {dt.event}
                     </h4>
-                    <p className="text-[11px] text-mid leading-relaxed mt-0.5">
+                    <p className="text-xs md:text-sm text-mid leading-relaxed mt-0.5">
                       {dt.desc}
                     </p>
                   </div>
@@ -257,7 +257,7 @@ export default function AdmissionsPage() {
                       type="text"
                       {...register("parentName")}
                       className={`w-full bg-pearl border rounded-sm py-2.5 pl-10 pr-4 text-xs font-sans text-dark focus:border-gold focus:outline-none transition-colors ${errors.parentName ? "border-red-500" : "border-gold/30"}`}
-                      placeholder="e.g. Ajinkya Patil"
+                      placeholder="Full Name"
                     />
                     <User size={14} className="absolute left-3.5 top-3.5 text-gold" />
                   </div>
@@ -272,7 +272,7 @@ export default function AdmissionsPage() {
                       type="text"
                       {...register("childName")}
                       className={`w-full bg-pearl border rounded-sm py-2.5 pl-10 pr-4 text-xs font-sans text-dark focus:border-gold focus:outline-none transition-colors ${errors.childName ? "border-red-500" : "border-gold/30"}`}
-                      placeholder="e.g. Child Name"
+                      placeholder="Full Name of Child"
                     />
                     <User size={14} className="absolute left-3.5 top-3.5 text-gold" />
                   </div>
@@ -311,7 +311,7 @@ export default function AdmissionsPage() {
                       type="text"
                       {...register("mobile")}
                       className={`w-full bg-pearl border rounded-sm py-2.5 pl-10 pr-4 text-xs font-sans text-dark focus:border-gold focus:outline-none transition-colors ${errors.mobile ? "border-red-500" : "border-gold/30"}`}
-                      placeholder="e.g. 9876543210"
+                      placeholder="Mobile Number"
                     />
                     <Phone size={14} className="absolute left-3.5 top-3.5 text-gold" />
                   </div>
@@ -328,7 +328,7 @@ export default function AdmissionsPage() {
                     type="email"
                     {...register("email")}
                     className={`w-full bg-pearl border rounded-sm py-2.5 pl-10 pr-4 text-xs font-sans text-dark focus:border-gold focus:outline-none transition-colors ${errors.email ? "border-red-500" : "border-gold/30"}`}
-                    placeholder="e.g. name@domain.com"
+                    placeholder="Email Address"
                   />
                   <Mail size={14} className="absolute left-3.5 top-3.5 text-gold" />
                 </div>

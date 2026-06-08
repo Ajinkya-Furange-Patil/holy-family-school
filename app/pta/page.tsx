@@ -60,8 +60,8 @@ export default function PTAPage() {
                   <CheckCircle2 size={18} />
                 </div>
                 <div>
-                  <h4 className="font-display font-semibold text-dark text-base mb-1.5">{aim.title}</h4>
-                  <p className="text-xs text-mid leading-relaxed font-light">{aim.desc}</p>
+                  <h4 className="font-display font-semibold text-dark text-lg md:text-xl mb-1.5">{aim.title}</h4>
+                  <p className="text-sm md:text-base text-mid leading-relaxed font-light">{aim.desc}</p>
                 </div>
               </Card>
             ))}
@@ -106,8 +106,8 @@ export default function PTAPage() {
                 <svg className="w-10 h-10 text-red-600 mb-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.528 3.545 12 3.545 12 3.545s-7.528 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.022 0 12 0 12s0 3.978.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.86.508 9.388.508 9.388.508s7.528 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.978 24 12 24 12s0-3.978-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                 </svg>
-                <h3 className="font-display font-bold text-dark text-lg mb-2">PTA YouTube Channel</h3>
-                <p className="text-xs text-mid leading-relaxed mb-6 font-light">
+                <h3 className="font-display font-bold text-dark text-xl md:text-2xl mb-2">PTA YouTube Channel</h3>
+                <p className="text-sm md:text-base text-mid leading-relaxed mb-6 font-light">
                   Watch official Parent-Teacher Association event recordings, sports meets highlights, science exhibits presentations, and general assemblies.
                 </p>
               </div>
@@ -126,8 +126,8 @@ export default function PTAPage() {
             <Card variant="standard" className="bg-pearl/90 p-8 flex flex-col justify-between hover:border-gold h-full">
               <div>
                 <Award className="w-10 h-10 text-gold mb-4" />
-                <h3 className="font-display font-bold text-dark text-lg mb-2">PTA Official Website</h3>
-                <p className="text-xs text-mid leading-relaxed mb-6 font-light">
+                <h3 className="font-display font-bold text-dark text-xl md:text-2xl mb-2">PTA Official Website</h3>
+                <p className="text-sm md:text-base text-mid leading-relaxed mb-6 font-light">
                   Access minutes of general body assemblies, project budgets, and upcoming parent-teacher coordination schedules on the centralized portal.
                 </p>
               </div>

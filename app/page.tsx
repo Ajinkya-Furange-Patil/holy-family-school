@@ -99,10 +99,12 @@ export default function Home() {
       </section>
 
       {/* 2. RESULTS MARQUEE */}
-      <div className="bg-dark border-y border-gold/30 py-3.5 overflow-hidden whitespace-nowrap z-20 select-none">
-        <div className="inline-block animate-marquee text-pearl font-sans text-xs md:text-sm uppercase tracking-widest font-semibold">
+      <div className="bg-dark border-y border-gold/30 py-3.5 overflow-hidden z-20 select-none w-full flex">
+        <div className="flex animate-marquee whitespace-nowrap text-pearl font-sans text-xs md:text-sm uppercase tracking-widest font-semibold shrink-0">
           <span>{marqueeText}</span>
           <span>{marqueeText}</span>
+        </div>
+        <div className="flex animate-marquee whitespace-nowrap text-pearl font-sans text-xs md:text-sm uppercase tracking-widest font-semibold shrink-0" aria-hidden="true">
           <span>{marqueeText}</span>
           <span>{marqueeText}</span>
         </div>
@@ -112,10 +114,10 @@ export default function Home() {
       <Section bg="mint" className="border-b border-gold/10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {stats.map((stat, idx) => (
-            <Card key={idx} variant="standard" className="text-center flex flex-col items-center p-8 bg-pearl border-l-4 border-gold shadow-card">
+            <Card key={idx} variant="standard" className="text-center flex flex-col items-center justify-center p-8 bg-pearl border-l-4 border-gold shadow-card h-full">
               <StatCounter target={stat.target} suffix={stat.suffix} />
-              <h3 className="font-display font-semibold text-dark text-base mb-2 uppercase tracking-wider">{stat.label}</h3>
-              <p className="text-xs text-mid">{stat.desc}</p>
+              <h3 className="font-display font-bold text-dark text-lg md:text-xl mb-3 uppercase tracking-wider">{stat.label}</h3>
+              <p className="text-sm text-mid/90 font-light leading-relaxed">{stat.desc}</p>
             </Card>
           ))}
         </div>

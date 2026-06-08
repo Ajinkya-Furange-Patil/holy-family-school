@@ -62,7 +62,15 @@ export const Navbar: React.FC = () => {
         { label: "Office & Support Staff", href: "/faculty/office-support" },
       ],
     },
-    { label: "Academics", href: "/academics" },
+    {
+      label: "Academics",
+      submenu: [
+        { label: "Curriculum Overview", href: "/academics?tab=curriculum" },
+        { label: "SSC Board Toppers", href: "/academics?tab=ssc" },
+        { label: "HSC Board Toppers", href: "/academics?tab=hsc" },
+        { label: "Promotion Policy", href: "/academics?tab=promotion" },
+      ],
+    },
     {
       label: "Co-Curricular",
       submenu: [
@@ -90,7 +98,7 @@ export const Navbar: React.FC = () => {
   // Default on Home hero: transparent glass blur, text light
   // Scrolled or Inner pages: Lavender background (#E1DFEA), text dark navy (#1A1A2E)
   const navBg = !isScrolled && isHeroPage
-    ? "bg-dark/20 backdrop-blur-md text-pearl border-b border-pearl/10"
+    ? "bg-dark/40 backdrop-blur-md text-pearl border-b border-pearl/10"
     : "bg-lavender text-dark shadow-md border-b border-gold/10";
 
   const linkColor = !isScrolled && isHeroPage
@@ -120,7 +128,11 @@ export const Navbar: React.FC = () => {
         <nav className="hidden xl:flex items-center space-x-6">
           {navLinks.map((link) => {
             const hasSubmenu = !!link.submenu;
-            const isActive = link.href ? pathname === link.href : pathname.startsWith(link.href || "/about");
+            const isActive = link.href 
+              ? pathname === link.href 
+              : link.submenu 
+                ? link.submenu.some(sub => pathname === sub.href || pathname.split('?')[0] === sub.href.split('?')[0])
+                : false;
 
             return (
               <div
@@ -132,14 +144,14 @@ export const Navbar: React.FC = () => {
                 {link.href ? (
                   <Link
                     href={link.href}
-                    className={`font-sans font-medium text-[11px] tracking-wider uppercase transition-smooth relative ${linkColor} ${isActive ? "text-gold font-bold" : ""}`}
+                    className={`font-sans font-semibold text-[12px] tracking-wider uppercase transition-smooth relative ${linkColor} ${isActive ? "text-gold font-bold" : ""}`}
                   >
                     {link.label}
                     <span className={`absolute bottom-[-6px] left-0 w-full h-[2px] bg-gold scale-x-0 transition-transform duration-300 origin-left group-hover:scale-x-100 ${isActive ? "scale-x-100" : ""}`} />
                   </Link>
                 ) : (
                   <button
-                    className={`font-sans font-medium text-[11px] tracking-wider uppercase transition-smooth flex items-center space-x-1 cursor-pointer ${linkColor}`}
+                    className={`font-sans font-semibold text-[12px] tracking-wider uppercase transition-smooth flex items-center space-x-1 cursor-pointer ${linkColor}`}
                   >
                     <span>{link.label}</span>
                     <ChevronDown size={12} className="group-hover:rotate-180 transition-transform duration-300" />
@@ -148,7 +160,7 @@ export const Navbar: React.FC = () => {
 
                 {/* DROPDOWN FLYOUT */}
                 {hasSubmenu && activeDropdown === link.label && (
-                  <div className="absolute top-full left-0 mt-1 w-64 bg-pearl border-l-4 border-gold shadow-hover rounded-r-md p-4 flex flex-col space-y-2 animate-fade-in z-50">
+                  <div className="absolute top-full left-0 mt-1 w-64 bg-pearl border-l-4 border-gold shadow-hover rounded-r-md p-4 flex flex-col space-y-2 animate-fade-in z-50 before:content-[''] before:absolute before:-top-3 before:left-0 before:w-full before:h-3 before:bg-transparent">
                     {link.submenu?.map((sub) => {
                       const isSubActive = pathname === sub.href;
                       return (

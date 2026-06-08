@@ -57,13 +57,13 @@ export default function StIgnatiusPage() {
 
                   <div className="w-full md:w-1/2 pl-12 md:pl-0 md:px-8">
                     <Card variant="ivory" className="h-full bg-pearl/80">
-                      <span className="font-display font-bold text-xl text-gold block mb-1">
+                      <span className="font-sans font-bold text-base text-gold block mb-0.5">
                         {stage.year}
                       </span>
-                      <h4 className="font-display font-semibold text-dark text-base mb-2">
+                      <h4 className="font-display font-semibold text-dark text-sm mb-1.5">
                         {stage.title}
                       </h4>
-                      <p className="text-xs md:text-sm text-mid leading-relaxed font-light">
+                      <p className="text-xs text-mid/95 leading-relaxed font-light">
                         {stage.desc}
                       </p>
                     </Card>

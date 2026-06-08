@@ -73,9 +73,9 @@ export default function Home() {
           <span className="font-sans text-[11px] uppercase tracking-[0.25em] text-gold font-bold mb-4 animate-[fade-in_1s_ease-out]">
             Jesuit Institution • Roman Catholic Diocese of Bombay
           </span>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold leading-tight max-w-3xl mb-6 text-pearl">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold leading-tight max-w-3xl mb-6 !text-pearl">
             Shaping Minds.<br />
-            <span className="text-gold">Building Character.</span><br />
+            <span className="!text-gold">Building Character.</span><br />
             Serving the Nation.
           </h1>
           <p className="font-sans text-sm md:text-lg max-w-2xl mb-10 text-lavender/90 leading-relaxed font-light">
@@ -92,23 +92,23 @@ export default function Home() {
         </div>
 
         {/* Scroll down indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-pearl flex flex-col items-center">
+        <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-20 text-pearl flex flex-col items-center">
           <span className="text-[10px] uppercase tracking-[0.2em] font-sans opacity-70 mb-2">Scroll to explore</span>
           <ChevronDown className="w-5 h-5 text-gold animate-[chevron_1.5s_infinite]" />
         </div>
-      </section>
 
-      {/* 2. RESULTS MARQUEE */}
-      <div className="bg-dark border-y border-gold/30 py-3.5 overflow-hidden z-20 select-none w-full flex">
-        <div className="flex animate-marquee whitespace-nowrap text-pearl font-sans text-xs md:text-sm uppercase tracking-widest font-semibold shrink-0">
-          <span>{marqueeText}</span>
-          <span>{marqueeText}</span>
+        {/* 2. RESULTS MARQUEE */}
+        <div className="absolute bottom-0 left-0 bg-dark/60 backdrop-blur-sm border-t border-gold/30 py-3.5 overflow-hidden z-20 select-none w-full flex">
+          <div className="flex animate-marquee whitespace-nowrap text-pearl font-sans text-xs md:text-sm uppercase tracking-widest font-semibold shrink-0">
+            <span>{marqueeText}</span>
+            <span>{marqueeText}</span>
+          </div>
+          <div className="flex animate-marquee whitespace-nowrap text-pearl font-sans text-xs md:text-sm uppercase tracking-widest font-semibold shrink-0" aria-hidden="true">
+            <span>{marqueeText}</span>
+            <span>{marqueeText}</span>
+          </div>
         </div>
-        <div className="flex animate-marquee whitespace-nowrap text-pearl font-sans text-xs md:text-sm uppercase tracking-widest font-semibold shrink-0" aria-hidden="true">
-          <span>{marqueeText}</span>
-          <span>{marqueeText}</span>
-        </div>
-      </div>
+      </section>
 
       {/* 3. STATS / HERITAGE COUNTER SECTION */}
       <Section bg="mint" className="border-b border-gold/10">
